@@ -14,6 +14,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script>
+      (function() {
+        var saved = localStorage.getItem('smazhena-kava-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <script src="js/navigation.js" defer></script>
     <script src="js/store.js" defer></script>
   </head>
@@ -37,6 +46,10 @@
           <a href="cart.html" aria-label="Кошик" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover:bg-[#F5EFE6]">
             <i class="fas fa-shopping-cart text-lg" aria-hidden="true"></i>
           </a>
+          <button type="button" data-theme-toggle data-theme-toggle-placement="header" aria-label="Увімкнути темну тему" aria-pressed="false" class="theme-toggle inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#DED3C7] bg-[#FFFDF9] text-[#2B211C] transition-colors hover:border-[#C86445]" style="width:44px;height:44px;padding:0;display:inline-flex;">
+            <svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+            <svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
           <a href="builder.html" class="button button-primary hidden items-center justify-center md:flex">
             Створити свій мікс
           </a>
@@ -51,6 +64,10 @@
                 <a class="flex min-h-[44px] items-center rounded-lg px-3 py-2 hover:text-[#C86445]" href="about.html">Про нас</a>
                 <a class="flex min-h-[44px] items-center rounded-lg px-3 py-2 hover:text-[#C86445]" href="guide.html">Гід по каві</a>
                 <a class="flex min-h-[44px] items-center rounded-lg px-3 py-2 hover:text-[#C86445]" href="contacts.html">Контакти</a>
+                <button type="button" data-theme-toggle data-theme-toggle-placement="mobile" aria-label="Увімкнути темну тему" aria-pressed="false" class="theme-toggle inline-flex min-h-[44px] min-w-[44px] items-center justify-center self-start rounded-xl border border-[#DED3C7] bg-[#FFFDF9] text-[#2B211C] transition-colors hover:border-[#C86445]" style="width:44px;height:44px;padding:0;display:none;">
+                  <svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+                  <svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                </button>
                 <a href="builder.html" class="button button-primary mt-2 flex w-full items-center justify-center md:w-auto">Створити свій мікс</a>
               </nav>
             </div>
@@ -585,5 +602,6 @@
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="js/media.js"></script>
     <script src="js/widget.js"></script>
+    <script src="js/theme.js"></script>
   </body>
 </html>

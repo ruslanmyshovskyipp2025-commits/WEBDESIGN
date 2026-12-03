@@ -11,6 +11,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script>
+      (function() {
+        var saved = localStorage.getItem('smazhena-kava-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <script src="js/navigation.js" defer></script>
     <script src="js/store.js" defer></script>
     <script src="js/product.js" defer></script>
@@ -30,12 +39,20 @@
             <a href="about.html">Про нас</a>
             <a href="guide.html">Гід по каві</a>
             <a href="contacts.html">Контакти</a>
+            <button type="button" data-theme-toggle data-theme-toggle-placement="mobile" aria-label="Увімкнути темну тему" aria-pressed="false" class="button button-secondary theme-toggle" style="width:44px;height:44px;min-width:44px;padding:0;display:none;align-items:center;justify-content:center;">
+              <svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+              <svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
           </nav>
 
           <div class="header-actions">
             <a class="cart-icon" href="cart.html" aria-label="Кошик">
               <i class="fas fa-shopping-cart" aria-hidden="true"></i>
             </a>
+            <button type="button" data-theme-toggle data-theme-toggle-placement="header" aria-label="Увімкнути темну тему" aria-pressed="false" class="button button-secondary theme-toggle" style="width:44px;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;">
+              <svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+              <svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
             <button class="menu-toggle" type="button" aria-label="Меню" aria-controls="main-navigation" aria-expanded="false">
               <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
@@ -233,5 +250,6 @@
         </div>
       </footer>
     </div>
+    <script src="js/theme.js"></script>
   </body>
 </html>

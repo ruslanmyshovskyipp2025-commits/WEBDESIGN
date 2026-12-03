@@ -1,0 +1,416 @@
+html.dark {
+  color-scheme: dark;
+  --color-primary: #f5efe6;
+  --color-accent: #e07a5b;
+  --color-background: #17120f;
+  --color-surface: #221b17;
+  --color-deep-espresso: #110d0b;
+  --color-on-dark: #ffffff;
+  --color-border: #3a2f29;
+  --color-text-muted: #c2b5a8;
+  --color-success: #b7c493;
+  --color-error: #f87171;
+  --color-hero-overlay-strong: rgba(17, 13, 11, 0.88);
+  --color-hero-overlay-soft: rgba(17, 13, 11, 0.36);
+  --color-hero-overlay-mobile: rgba(17, 13, 11, 0.82);
+  --color-hero-overlay-mobile-soft: rgba(17, 13, 11, 0.58);
+}
+
+html.dark body,
+html.dark main {
+  color: #f5efe6;
+  background-color: #17120f;
+}
+
+html.dark body .site-header {
+  border-color: #3a2f29;
+  background-color: rgba(34, 27, 23, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+html.dark .site-footer {
+  border-top: 1px solid #3a2f29;
+  color: #f5efe6;
+  background-color: #110d0b;
+}
+
+html.dark .footer-bottom {
+  border-color: #3a2f29;
+}
+
+html.dark .footer-column a {
+  color: #c2b5a8;
+}
+
+html.dark .footer-column a:hover,
+html.dark .footer-column a:focus-visible {
+  color: #f5efe6;
+}
+
+html.dark .site-toast {
+  color: #f5efe6;
+  background-color: #2b221d;
+}
+
+html.dark .header-navigation.is-open {
+  border-color: #3a2f29;
+  background-color: #221b17;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .header-navigation a,
+html.dark .cart-icon,
+html.dark .menu-toggle,
+html.dark .logo {
+  color: #f5efe6;
+}
+
+html.dark .header-navigation a:hover,
+html.dark .header-navigation a:focus-visible,
+html.dark .cart-icon:hover,
+html.dark .logo:hover,
+html.dark .header-navigation a.is-active,
+html.dark .cart-icon.is-active {
+  color: #e07a5b;
+}
+
+html.dark .theme-toggle {
+  border-color: #3a2f29;
+  color: #f5efe6;
+  background-color: #221b17;
+}
+
+html.dark .theme-toggle:hover,
+html.dark .theme-toggle:focus-visible {
+  border-color: #d97354;
+  color: #f5efe6;
+  background-color: #2f2621;
+}
+
+html.dark .button-secondary,
+html.dark button.button-secondary,
+html.dark .preset-button {
+  border-color: #4a3c34;
+  color: #f5efe6;
+  background-color: #221b17;
+}
+
+html.dark .button-secondary:hover,
+html.dark button.button-secondary:hover,
+html.dark .preset-button:hover,
+html.dark .guide-catalog-link:hover,
+html.dark .guide-catalog-link:focus-visible {
+  border-color: #d97354;
+  color: #f5efe6;
+  background-color: #2f2621;
+}
+
+html.dark .guide-catalog-link {
+  border-color: #4a3c34;
+  color: #f5efe6;
+  background-color: #221b17;
+}
+
+html.dark .button-primary,
+html.dark button.button-primary,
+html.dark .product-page .product-buy-button,
+html.dark .preview-submit,
+html.dark .builder-mobile-submit,
+html.dark .checkout-submit,
+html.dark .confirmation-home-button,
+html.dark .roast-builder-button,
+html.dark #catalog-slider button[data-add-product],
+html.dark .contact-submit {
+  color: #ffffff;
+  background-color: #c86445;
+}
+
+html.dark .button-primary:hover,
+html.dark button.button-primary:hover,
+html.dark .product-page .product-buy-button:hover,
+html.dark .preview-submit:hover,
+html.dark .builder-mobile-submit:hover,
+html.dark .checkout-submit:hover,
+html.dark .confirmation-home-button:hover,
+html.dark .roast-builder-button:hover,
+html.dark #catalog-slider button[data-add-product]:hover,
+html.dark .contact-submit:hover {
+  color: #ffffff;
+  background-color: #b65338;
+}
+
+html.dark .hero-copy,
+html.dark .hero-copy h1,
+html.dark .hero-copy .eyebrow,
+html.dark .hero-copy > p:not(.eyebrow),
+html.dark .hero-content {
+  color: #ffffff;
+}
+
+html.dark .hero-copy .button-secondary,
+html.dark .hero-copy .button-secondary:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: transparent;
+}
+
+html.dark .builder-preview,
+html.dark .live-preview,
+html.dark .preview-timeline,
+html.dark .flavor-scale,
+html.dark .freshness-note,
+html.dark .share-validation,
+html.dark .checkout-summary,
+html.dark .confirmation-summary,
+html.dark .contact-modal [role="dialog"] {
+  background-color: #2b221d;
+}
+
+html.dark .preview-timeline {
+  border-left-color: #d97354;
+  color: #c2b5a8;
+}
+
+html.dark .share-validation {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+html.dark .share-validation.is-valid {
+  border-color: #b7c493;
+  color: #b7c493;
+}
+
+html.dark .flavor-scale-fill {
+  background-color: #d97354;
+}
+
+html.dark .catalog-filters,
+html.dark .product-image,
+html.dark .product-hero-image,
+html.dark .product-details-section,
+html.dark .builder-step,
+html.dark .bean-choice-card,
+html.dark .cart-item,
+html.dark .quantity-control,
+html.dark .quantity-button,
+html.dark .checkout-contact,
+html.dark .checkout-choice-group,
+html.dark .checkout-choice-card,
+html.dark .confirmation-card,
+html.dark .about-quality-card,
+html.dark .guide-taste-card,
+html.dark .guide-origin-card,
+html.dark .guide-processing-card,
+html.dark .contact-card,
+html.dark .contact-modal,
+html.dark [role="dialog"] {
+  border-color: #3a2f29;
+  background-color: #221b17;
+}
+
+html.dark .checkout-choice input:checked + .checkout-choice-card,
+html.dark .bean-choice input:checked + .bean-choice-card {
+  border-color: #d97354;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+html.dark select,
+html.dark textarea {
+  border-color: #4a3c34;
+  color: #f5efe6;
+  background-color: #1c1613;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8f8175;
+  opacity: 1;
+}
+
+html.dark option {
+  color: #f5efe6;
+  background-color: #1c1613;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"],
+html.dark input[type="range"] {
+  accent-color: #e07a5b;
+}
+
+html.dark input:focus-visible,
+html.dark select:focus-visible,
+html.dark textarea:focus-visible,
+html.dark button:focus-visible,
+html.dark a:focus-visible {
+  outline-color: #e07a5b;
+}
+
+html.dark .checkout-error,
+html.dark .text-red-600,
+html.dark [class~="text-red-600"] {
+  color: #f87171;
+}
+
+html.dark .border-red-500,
+html.dark [class~="border-red-500"] {
+  border-color: #f87171;
+}
+
+html.dark .swiper-button-prev,
+html.dark .swiper-button-next,
+html.dark .gallery-prev,
+html.dark .gallery-next {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #3a2f29;
+  border-radius: 999px;
+  color: #d97354;
+  background-color: #221b17;
+}
+
+html.dark .swiper-button-prev::after,
+html.dark .swiper-button-next::after {
+  font-size: 18px;
+}
+
+html.dark .swiper-pagination-bullet {
+  background-color: #c2b5a8;
+  opacity: 0.55;
+}
+
+html.dark .swiper-pagination-bullet-active {
+  background-color: #d97354;
+  opacity: 1;
+}
+
+html.dark .fancybox__backdrop {
+  background-color: rgba(17, 13, 11, 0.94);
+}
+
+html.dark .fancybox__toolbar,
+html.dark .fancybox__nav,
+html.dark .fancybox__caption,
+html.dark .fancybox__thumbs {
+  color: #f5efe6;
+  background-color: #221b17;
+}
+
+html.dark [class~="bg-[#FFFDF9]"],
+html.dark [class~="bg-white"] {
+  background-color: #221b17;
+}
+
+html.dark [class~="bg-[#F5EFE6]"] {
+  background-color: #17120f;
+}
+
+html.dark #coffee-planner [class~="bg-[#F5EFE6]"] {
+  background-color: #2b221d;
+}
+
+html.dark [class~="bg-[#181310]"] {
+  background-color: #110d0b;
+}
+
+html.dark [class~="bg-[#C86445]"] {
+  color: #ffffff;
+  background-color: #c86445;
+}
+
+html.dark [class~="text-[#2B211C]"] {
+  color: #f5efe6;
+}
+
+html.dark [class~="text-[#75675D]"],
+html.dark [class~="text-[#5C4F46]"],
+html.dark [class~="text-[#DED3C7]"] {
+  color: #c2b5a8;
+}
+
+html.dark [class~="text-[#C86445]"] {
+  color: #e07a5b;
+}
+
+html.dark [class~="text-[#FFFDF9]"],
+html.dark [class~="text-[#F5EFE6]"] {
+  color: #f5efe6;
+}
+
+html.dark [class*="border-[#DED3C7]"] {
+  border-color: #3a2f29;
+}
+
+html.dark [class*="hover:bg-[#F5EFE6]"]:hover {
+  background-color: #2f2621;
+}
+
+html.dark [class*="hover:bg-[#FFFDF9]"]:hover {
+  background-color: #2f2621;
+}
+
+html.dark [class*="hover:text-[#C86445]"]:hover {
+  color: #e07a5b;
+}
+
+html.dark [class*="hover:text-[#FFFDF9]"]:hover {
+  color: #f5efe6;
+}
+
+html.dark [class*="hover:border-[#C86445]"]:hover {
+  border-color: #d97354;
+}
+
+html.dark [class*="active:bg-[#B65338]"]:active {
+  background-color: #a64a32;
+}
+
+html.dark [class*="focus-visible:ring-[#C86445]"]:focus-visible {
+  --tw-ring-color: #e07a5b;
+}
+
+html.dark [class*="focus-visible:ring-red-500"]:focus-visible {
+  --tw-ring-color: #f87171;
+}
+
+html.dark [class*="border-[#DED3C7]/25"] {
+  border-color: #3a2f29;
+}
+
+html.dark .cart-count {
+  color: #ffffff;
+  background-color: #c86445;
+}
+
+html.dark ::selection {
+  color: #ffffff;
+  background-color: #8f4b35;
+}
+
+html.dark ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background-color: #17120f;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  border: 3px solid #17120f;
+  border-radius: 999px;
+  background-color: #4a3c34;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"])[class*="border-[#DED3C7]"],
+html.dark select[class*="border-[#DED3C7]"],
+html.dark textarea[class*="border-[#DED3C7]"] {
+  border-color: #4a3c34;
+}
+
+html.dark [class*="bg-[#C86445]"],
+html.dark [class*="bg-[#B65338]"] {
+  color: #ffffff;
+}
