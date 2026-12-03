@@ -42,9 +42,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const galleryItems = document.querySelectorAll('[data-fancybox="coffee-gallery"]');
+  const galleryEl = document.querySelector('.gallery-swiper');
+  if (galleryEl && typeof Swiper !== 'undefined') {
+    new Swiper('.gallery-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      loop: true,
+      grabCursor: true,
+      navigation: {
+        nextEl: '.gallery-next',
+        prevEl: '.gallery-prev',
+      },
+      pagination: {
+        el: '.gallery-pagination',
+        clickable: true,
+      },
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+      },
+    });
+  }
+
+  const galleryItems = document.querySelectorAll('[data-fancybox="gallery"]');
   if (galleryItems.length > 0 && typeof Fancybox !== 'undefined') {
-    Fancybox.bind("[data-fancybox='coffee-gallery']", {
+    Fancybox.bind("[data-fancybox='gallery']", {
       Carousel: { Transition: "fade" },
       Images: { Panzoom: { maxScale: 3 } }
     });

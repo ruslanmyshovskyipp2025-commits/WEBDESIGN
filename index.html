@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Створіть кавовий мікс під власний смак. Оберіть зерно, пропорції та обсмаження — ми обсмажимо каву під замовлення.">
     <title>Створіть кавовий мікс під власний смак — Смажена каваgit</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo1.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -437,16 +438,42 @@
           <p class="eyebrow text-[#C86445]">АТМОСФЕРА ТА ОБСМАЖЕННЯ</p>
           <h2 id="gallery-title" class="font-[Cormorant_Garamond,serif] text-3xl font-semibold text-[#2B211C] sm:text-4xl">Наша галерея</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" data-fancybox="coffee-gallery" data-caption="Головний зал кав'ярні у Львові">
-            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Затишний інтер'єр кав'ярні з дерев'яними столами" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
-          </a>
-          <a href="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" data-fancybox="coffee-gallery" data-caption="Процес свіжого обсмаження зерна">
-            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна та обладнання" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
-          </a>
-          <a href="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" data-fancybox="coffee-gallery" data-caption="Авторська подача еспресо та фільтр-кави">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Кава, подана для гостей кав'ярні" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
-          </a>
+        <div class="swiper gallery-swiper pb-12" style="--swiper-navigation-color: #C86445; --swiper-pagination-color: #C86445; --swiper-navigation-size: 22px;">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Головний зал кав'ярні у Львові">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Затишний інтер'єр кав'ярні з дерев'яними столами" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Процес свіжого обсмаження зерна">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна та обладнання" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Авторська подача еспресо та фільтр-кави">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Кава, подана для гостей кав'ярні" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Свіжообсмажені кавові зерна крупним планом">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна крупним планом" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Обсмаження зерен кави у ростері">
+                <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Процес обсмаження кавових зерен у ростері" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Крафтова пачка свіжообсмаженої кави">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80" alt="Крафтова пачка кави поруч зі свіжими зернами" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+              </a>
+            </div>
+          </div>
+          <div class="swiper-pagination gallery-pagination"></div>
+          <div class="swiper-button-prev gallery-prev" aria-label="Попереднє фото"></div>
+          <div class="swiper-button-next gallery-next" aria-label="Наступне фото"></div>
         </div>
       </section>
       <section id="coffee-planner" aria-labelledby="planner-title" class="py-12 sm:py-16">

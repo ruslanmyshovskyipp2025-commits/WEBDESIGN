@@ -477,11 +477,14 @@
       const price = Number(selectedWeight?.dataset.price);
       if (!title || !selectedWeight || !Number.isFinite(price)) return;
       const grindName = grindNames[grind?.value || "beans"] || "у зернах";
+      const productId = form.querySelector('input[name="product"]')?.value || "balance";
+      const productDescription = document.querySelector(".product-intro")?.textContent.trim() || "";
+      const roast = document.querySelector("[data-product-roast]")?.textContent.trim();
       addToCart({
         kind: "product",
-        sku: `balance-${selectedWeight.value}-${grind?.value || "beans"}`,
+        sku: `${productId}-${selectedWeight.value}-${grind?.value || "beans"}`,
         name: title.textContent.trim(),
-        description: `Темний шоколад, фундук і карамель, середнє обсмаження, ${grindName}, ${selectedWeight.textContent.split(" — ")[0]}`,
+        description: [productDescription, roast && `${roast} обсмаження`, grindName, selectedWeight.textContent.split(" — ")[0]].filter(Boolean).join(", "),
         price,
         image: image?.getAttribute("src") || "assets/images/image_2026-11-05_8629.jpg"
       });
