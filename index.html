@@ -449,6 +449,64 @@
           </a>
         </div>
       </section>
+      <section id="coffee-planner" aria-labelledby="planner-title" class="py-12 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div data-planner="widget" class="bg-[#FFFDF9] border border-[#DED3C7] rounded-[18px] p-6 sm:p-8 shadow-sm">
+            <div class="mb-8">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#C86445]">КАЛЬКУЛЯТОР ЗАПАСУ</p>
+              <h2 id="planner-title" class="mt-2 font-[Cormorant_Garamond,serif] text-3xl font-semibold text-[#2B211C] sm:text-4xl">Скільки кави замовити на місяць?</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <form class="space-y-5">
+                <div>
+                  <label for="planner-cups" class="mb-2 block text-sm font-medium text-[#2B211C]">Чашок кави на день</label>
+                  <input type="number" id="planner-cups" data-role="cups" min="1" max="20" value="2" required aria-describedby="planner-cups-error" aria-invalid="false" class="min-h-[44px] w-full rounded-xl border border-[#DED3C7] bg-[#FFFDF9] px-4 text-[#2B211C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">
+                  <p id="planner-cups-error" data-role="cups-error" class="hidden mt-1 text-sm text-red-600" role="alert"></p>
+                </div>
+                <div>
+                  <label for="planner-brew" class="mb-2 block text-sm font-medium text-[#2B211C]">Спосіб заварювання</label>
+                  <select id="planner-brew" data-role="brew" class="min-h-[44px] w-full rounded-xl border border-[#DED3C7] bg-[#FFFDF9] px-4 text-[#2B211C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">
+                    <option value="10">Еспресо — 10 г/чашка</option>
+                    <option value="12">Турка — 12 г/чашка</option>
+                    <option value="15">Фільтр — 15 г/чашка</option>
+                    <option value="18">Френч-прес — 18 г/чашка</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="planner-days" class="mb-2 block text-sm font-medium text-[#2B211C]">Період запасу</label>
+                  <select id="planner-days" data-role="days" class="min-h-[44px] w-full rounded-xl border border-[#DED3C7] bg-[#FFFDF9] px-4 text-[#2B211C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">
+                    <option value="7">1 тиждень — 7 днів</option>
+                    <option value="14">2 тижні — 14 днів</option>
+                    <option value="30" selected>1 місяць — 30 днів</option>
+                  </select>
+                </div>
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" id="planner-sub" data-role="sub" class="mt-1 h-4 w-4 rounded border-[#DED3C7] accent-[#C86445] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">
+                  <label for="planner-sub" class="text-sm text-[#2B211C]">Регулярне замовлення щомісяця (знижка 10%)</label>
+                </div>
+              </form>
+              <div class="bg-[#F5EFE6] border border-[#DED3C7] rounded-xl p-6">
+                <h3 class="text-lg font-semibold text-[#2B211C]">Ваш запас кави</h3>
+                <dl class="mt-5 space-y-4">
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-sm text-[#75675D]">Потрібно зерна</dt>
+                    <dd id="planner-grams" data-role="grams" class="font-semibold text-[#2B211C]">600 г</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-sm text-[#75675D]">Упаковок по 250 г</dt>
+                    <dd id="planner-packs" data-role="packs" class="font-semibold text-[#2B211C]">3 пачки</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-sm text-[#75675D]">Орієнтовна вартість</dt>
+                    <dd id="planner-price" data-role="price" class="font-semibold text-[#2B211C]">1140 грн</dd>
+                  </div>
+                </dl>
+                <span id="planner-discount-badge" data-role="discount-badge" class="hidden mt-4 text-sm font-semibold text-[#C86445]">Знижка 10% врахована</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       </main>
 
     <footer class="site-footer bg-[#181310] text-[#F5EFE6]">
@@ -499,5 +557,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="js/media.js"></script>
+    <script src="js/widget.js"></script>
   </body>
 </html>
