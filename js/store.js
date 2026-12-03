@@ -208,29 +208,31 @@
     }
     const roast = getValue(isHomepage ? "#roast-level" : "#roast-level");
     const grind = getValue(isHomepage ? "#grind" : "#grind-level");
+    const normalizedGrind = grind === "whole" ? "beans" : grind;
     const weight = isHomepage ? getValue("#packaging") : getValue("#package-weight");
     const packaging = isHomepage ? "kraft" : getValue("#package-type");
     const beanA = beanNames[beanAValue] || beanAValue;
     const beanB = beanNames[beanBValue] || beanBValue;
-    const basePrices = isHomepage
-      ? { "250g": 420, "500g": 780 }
-      : { "250": 420, "500": 780, "1000": 1500 };
-    const weightGrams = isHomepage ? Number.parseInt(weight, 10) : Number(weight);
-    const selectedWeight = form.querySelector(isHomepage ? "#packaging" : "#package-weight");
-    const basePrice = basePrices[weight] || Number(selectedWeight?.selectedOptions[0]?.dataset.price);
+    const basePrices = { "250": 420, "500": 780, "1000": 1500 };
+    const weightGrams = Number.parseInt(weight, 10);
+    const basePrice = basePrices[String(weightGrams)];
+    if (!Number.isFinite(weightGrams) || !Number.isFinite(basePrice)) {
+      if (notifyInvalid) showToast("Перевірте вагу пакування.");
+      return null;
+    }
     const weightedBeanPrice = ((beanPrices[beanAValue] || 420) * shareA + (beanPrices[beanBValue] || 420) * shareB) / 100;
-    const baselineBeanPrice = isHomepage ? 428 : 420;
+    const baselineBeanPrice = 420;
     const grindSurcharge = grind === "beans" || grind === "whole" ? 0 : 20;
     const price = Math.round(basePrice + (weightedBeanPrice - baselineBeanPrice) * (weightGrams / 250)
       + grindSurcharge
       + (packaging === "gift-tube" ? 180 : 0));
     const packagingName = packaging === "gift-tube" ? "подарунковий тубус" : "крафт-пакет із клапаном";
     const roastLabel = roastNames[roast] || "середнє";
-    const grindLabel = grindNames[grind] || "у зернах";
+    const grindLabel = grindNames[normalizedGrind] || "у зернах";
     return {
       kind: "blend",
-      sku: `blend-${beanAValue}-${shareA}-${beanBValue}-${shareB}-${roast}-${grind}-${weight}-${packaging}`,
-      signature: `${beanAValue}:${shareA}|${beanBValue}:${shareB}|${roast}|${grind}|${weight}|${packaging}`,
+      sku: `blend-${beanAValue}-${shareA}-${beanBValue}-${shareB}-${roast}-${normalizedGrind}-${weightGrams}-${packaging}`,
+      signature: `${beanAValue}:${shareA}|${beanBValue}:${shareB}|${roast}|${normalizedGrind}|${weightGrams}|${packaging}`,
       name: "Власний мікс",
       description: `${beanA} ${shareA}% + ${beanB} ${shareB}%, ${roastLabel} обсмаження, ${grindLabel}, ${weightGrams} г, ${packagingName}`,
       price,
@@ -347,7 +349,7 @@
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", (event) => event.preventDefault());
-    form.querySelector("#home-add-blend")?.addEventListener("click", () => {
+    document.getElementById("home-add-blend")?.addEventListener("click", () => {
       const blend = makeBlend(form, true);
       if (blend) addToCart(blend);
     });

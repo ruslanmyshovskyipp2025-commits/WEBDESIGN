@@ -2458,9 +2458,32 @@ address {
 }
 
 .guide-brew-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
   gap: var(--space-5);
+}
+
+.guide-brew-card {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .guide-brew-grid {
+    flex-direction: row;
+  }
+
+  .guide-brew-card {
+    width: calc(50% - 0.75rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .guide-brew-card {
+    width: calc(33.333333% - 1rem);
+  }
 }
 
 .guide-brew-card dl {
@@ -2573,8 +2596,7 @@ address {
 }
 
 @media (max-width: 800px) {
-  .card-grid.guide-taste-grid,
-  .guide-brew-grid {
+  .card-grid.guide-taste-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2586,8 +2608,7 @@ address {
 @media (max-width: 520px) {
   .card-grid.guide-taste-grid,
   .guide-origin-grid,
-  .guide-processing-grid,
-  .guide-brew-grid {
+  .guide-processing-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
