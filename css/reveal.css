@@ -1,0 +1,27 @@
+html.reveal-ready .reveal-item:not(.reveal-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+html.reveal-ready .reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready .reveal-item.reveal-done {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .reveal-item,
+  html.reveal-ready .reveal-item.reveal-visible,
+  html.reveal-ready .reveal-item.reveal-done {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

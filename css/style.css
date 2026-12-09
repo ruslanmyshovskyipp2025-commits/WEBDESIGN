@@ -111,6 +111,8 @@ button {
 }
 
 .site-header {
+  position: relative;
+  z-index: 30;
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -695,6 +697,7 @@ address {
   }
 
   .header-content {
+    position: relative;
     width: 100%;
     max-width: none;
     margin: 0;
@@ -2866,19 +2869,28 @@ address {
 
 @media (max-width: 768px) {
   .header-content.menu-open {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .header-navigation.is-open {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 40;
     display: flex;
-    order: 3;
-    flex: 1 0 100%;
-    width: 100%;
+    order: initial;
+    flex: 0 1 auto;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(80vh, 36rem);
     align-items: stretch;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-3) 0;
-    border-top: 1px solid var(--color-border);
+    overflow-y: auto;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-hover);
   }
 
   .header-navigation.is-open a {

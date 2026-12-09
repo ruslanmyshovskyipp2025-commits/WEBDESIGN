@@ -29,6 +29,22 @@ html.dark body .site-header {
   backdrop-filter: blur(14px);
 }
 
+html.dark .mobile-menu-panel {
+  border-color: #3a2f29;
+  color: #f5efe6;
+  background-color: #221b17;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .mobile-menu-panel a {
+  color: #f5efe6;
+}
+
+html.dark .mobile-menu-panel a:hover,
+html.dark .mobile-menu-panel a:focus-visible {
+  color: #e07a5b;
+}
+
 html.dark .site-footer {
   border-top: 1px solid #3a2f29;
   color: #f5efe6;
