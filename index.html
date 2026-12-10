@@ -6,16 +6,35 @@
     <meta name="description" content="Створіть кавовий мікс під власний смак. Оберіть зерно, пропорції та обсмаження — ми обсмажимо каву під замовлення.">
     <title>Створіть кавовий мікс під власний смак — Смажена каваgit</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo1.svg">
+    <link rel="preload" as="image" href="assets/images/hero_bg_2.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+      @media (max-width: 767px) {
+        [data-theme-toggle-placement="header"] {
+          display: none !important;
+        }
+      }
+
+      @media (min-width: 768px) {
+        [data-theme-toggle-placement="mobile"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-theme.css">
-    <link rel="stylesheet" href="css/reveal.css">
+    <link rel="stylesheet" href="css/dark-theme.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/dark-theme.css"></noscript>
+    <link rel="stylesheet" href="css/reveal.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/reveal.css"></noscript>
     <script>
       (function() {
         var saved = localStorage.getItem('smazhena-kava-theme');
@@ -91,7 +110,7 @@
             <a class="button button-secondary min-h-[44px] w-full md:w-auto" href="catalog.html">Переглянути каталог</a>
           </div>
           <figure class="hero-media">
-            <img src="assets/images/hero_bg_2.jpg" alt="Працівник перебирає обсмажені кавові зерна.">
+            <img src="assets/images/hero_bg_2.jpg" width="1152" height="642" loading="eager" fetchpriority="high" decoding="async" alt="Працівник перебирає обсмажені кавові зерна.">
           </figure>
         </div>
       </section>
@@ -104,22 +123,22 @@
           </div>
           <div class="card-grid benefits-grid">
             <article class="card">
-              <img src="assets/icons/icon-roast.svg" alt="" width="48" height="48">
+              <img src="assets/icons/icon-roast.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
               <h3>Свіже обсмаження під замовлення</h3>
               <p>Обсмажуємо каву виключно після вашого замовлення</p>
             </article>
             <article class="card">
-              <img src="assets/icons/icon-bean.svg" alt="" width="48" height="48">
+              <img src="assets/icons/icon-bean.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
               <h3>Персоналізація смаку</h3>
               <p>Налаштуйте кожен параметр під свій спосіб заварювання</p>
             </article>
             <article class="card">
-              <img src="assets/icons/icon-aroma.svg" alt="" width="48" height="48">
+              <img src="assets/icons/icon-aroma.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
               <h3>Прозоре походження</h3>
               <p>Детальна інформація про країну, ферму та обробку</p>
             </article>
             <article class="card">
-              <img src="assets/icons/icon-grind.svg" alt="" width="48" height="48">
+              <img src="assets/icons/icon-grind.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
               <h3>Ступінь помелу</h3>
               <p>Оберіть помел для свого способу приготування кави</p>
             </article>
@@ -202,7 +221,7 @@
         <h2 id="catalog-title" class="mb-6 text-xl sm:text-2xl md:text-3xl font-bold text-[#2B211C]">Популярні товари</h2>
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
           <article data-product-id="balance" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_8629.jpg" alt="Мікс «Баланс» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_8629.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Мікс «Баланс» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Авторський мікс</p>
             <h3 class="mt-1 text-xl font-bold">Авторський мікс «Баланс»</h3>
             <p class="mt-2 text-sm text-[#75675D]">Темний шоколад • Фундук • Карамель</p>
@@ -210,7 +229,7 @@
             <button type="button" data-add-product class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C86445] px-5 py-3 font-semibold text-[#FFFDF9] shadow-sm transition-colors hover:bg-[#B65338] active:bg-[#A64A32] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">Додати до кошика</button>
           </article>
           <article data-product-id="nutty-morning" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_5113.jpg" alt="Моносорт «Горіховий ранок» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_5113.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Моносорт «Горіховий ранок» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Моносорт</p>
             <h3 class="mt-1 text-xl font-bold">Моносорт «Горіховий ранок»</h3>
             <p class="mt-2 text-sm text-[#75675D]">Фундук • Молочний шоколад • Карамель</p>
@@ -218,7 +237,7 @@
             <button type="button" data-add-product class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C86445] px-5 py-3 font-semibold text-[#FFFDF9] shadow-sm transition-colors hover:bg-[#B65338] active:bg-[#A64A32] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">Додати до кошика</button>
           </article>
           <article data-product-id="caramel-drip" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_6010.jpg" alt="Дріп-кава «Карамельний настрій» у пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_6010.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Дріп-кава «Карамельний настрій» у пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Дріп-кава</p>
             <h3 class="mt-1 text-xl font-bold">Дріп-кава «Карамельний настрій»</h3>
             <p class="mt-2 text-sm text-[#75675D]">Карамель • Тости • М'який солодовий посмак</p>
@@ -226,7 +245,7 @@
             <button type="button" data-add-product class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C86445] px-5 py-3 font-semibold text-[#FFFDF9] shadow-sm transition-colors hover:bg-[#B65338] active:bg-[#A64A32] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">Додати до кошика</button>
           </article>
           <article data-product-id="gentle-filter" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_8629.jpg" alt="Мікс «Ніжний фільтр» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_8629.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Мікс «Ніжний фільтр» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Фільтр-мікс</p>
             <h3 class="mt-1 text-xl font-bold">Мікс «Ніжний фільтр»</h3>
             <p class="mt-2 text-sm text-[#75675D]">Жовті фрукти • Мед • Какао</p>
@@ -234,7 +253,7 @@
             <button type="button" data-add-product class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C86445] px-5 py-3 font-semibold text-[#FFFDF9] shadow-sm transition-colors hover:bg-[#B65338] active:bg-[#A64A32] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">Додати до кошика</button>
           </article>
           <article data-product-id="brazil-serrado" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_5113.jpg" alt="Моносорт «Бразилія Серрадо» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_5113.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Моносорт «Бразилія Серрадо» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Моносорт</p>
             <h3 class="mt-1 text-xl font-bold">Бразилія Серрадо</h3>
             <p class="mt-2 text-sm text-[#75675D]">Лісовий горіх • Карамель • Шоколад</p>
@@ -242,7 +261,7 @@
             <button type="button" data-add-product class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C86445] px-5 py-3 font-semibold text-[#FFFDF9] shadow-sm transition-colors hover:bg-[#B65338] active:bg-[#A64A32] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">Додати до кошика</button>
           </article>
           <article data-product-id="steady-espresso" class="w-[82%] shrink-0 snap-start rounded-[18px] border border-[#DED3C7] bg-[#FFFDF9] p-4 font-[Manrope,sans-serif] text-[#2B211C] shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-auto md:p-6">
-            <img src="assets/images/image_2026-11-05_6010.jpg" alt="Espresso мікс «Стійкий» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
+            <img src="assets/images/image_2026-11-05_6010.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Espresso мікс «Стійкий» у кавовому пакеті" class="aspect-[4/3] w-full rounded-xl object-cover">
             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#75675D]">Еспресо-мікс</p>
             <h3 class="mt-1 text-xl font-bold">Мікс «Стійкий»</h3>
             <p class="mt-2 text-sm text-[#75675D]">Шоколад • Горіх • Карамелізована цукрова тростина</p>
@@ -322,7 +341,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Марії" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Марії" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Марія Коваль</p>
                     <p class="text-xs text-[#75675D]">Постійна гостя</p>
@@ -345,7 +364,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Андрія" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Андрія" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Андрій Мельник</p>
                     <p class="text-xs text-[#75675D]">Дизайнер</p>
@@ -368,7 +387,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Олени" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Олени" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Олена Савчук</p>
                     <p class="text-xs text-[#75675D]">Бариста-аматорка</p>
@@ -391,7 +410,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Тараса" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Тараса" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Тарас Бойко</p>
                     <p class="text-xs text-[#75675D]">Поціновувач еспресо</p>
@@ -414,7 +433,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Ірини" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Ірини" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Ірина Петренко</p>
                     <p class="text-xs text-[#75675D]">Архітекторка</p>
@@ -437,7 +456,7 @@
                   </blockquote>
                 </div>
                 <div class="mt-6 flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Наталі" loading="lazy" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
+                  <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет Наталі" width="96" height="96" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-[#DED3C7]">
                   <div>
                     <p class="font-semibold text-[#2B211C]">Наталія Романюк</p>
                     <p class="text-xs text-[#75675D]">Викладачка</p>
@@ -460,32 +479,32 @@
           <div class="swiper-wrapper">
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Головний зал кав'ярні у Львові">
-                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Затишний інтер'єр кав'ярні з дерев'яними столами" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Затишний інтер'єр кав'ярні з дерев'яними столами" width="600" height="411" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Процес свіжого обсмаження зерна">
-                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна та обладнання" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна та обладнання" width="600" height="400" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Авторська подача еспресо та фільтр-кави">
-                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Кава, подана для гостей кав'ярні" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Кава, подана для гостей кав'ярні" width="600" height="400" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Свіжообсмажені кавові зерна крупним планом">
-                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна крупним планом" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Свіжообсмажені кавові зерна крупним планом" width="600" height="458" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Обсмаження зерен кави у ростері">
-                <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Процес обсмаження кавових зерен у ростері" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Процес обсмаження кавових зерен у ростері" width="600" height="750" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
             <div class="swiper-slide">
               <a href="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1200&q=80" data-fancybox="gallery" data-caption="Крафтова пачка свіжообсмаженої кави">
-                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80" alt="Крафтова пачка кави поруч зі свіжими зернами" loading="lazy" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80" alt="Крафтова пачка кави поруч зі свіжими зернами" width="600" height="400" loading="lazy" decoding="async" class="rounded-[18px] border border-[#DED3C7] shadow-sm hover:scale-[1.02] transition-transform duration-300 w-full h-64 object-cover cursor-zoom-in">
               </a>
             </div>
           </div>
@@ -559,7 +578,7 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <a href="index.html" class="inline-flex min-h-[44px] items-center gap-3 rounded-sm transition-colors hover:text-[#C86445] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86445]">
-              <img src="assets/icons/logo1.svg" width="64" height="64" alt="">
+              <img src="assets/icons/logo1.svg" width="64" height="64" loading="lazy" decoding="async" alt="">
               <span class="font-semibold">Смажена кава</span>
             </a>
             <p class="mt-4 max-w-sm text-sm leading-6 text-[#DED3C7]">Створюємо кавові мікси та обсмажуємо їх індивідуально під ваше замовлення.</p>
@@ -598,12 +617,12 @@
         </div>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="js/media.js"></script>
-    <script src="js/widget.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="js/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+    <script src="js/media.js" defer></script>
+    <script src="js/widget.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/reveal.js" defer></script>
   </body>
 </html>
