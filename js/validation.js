@@ -188,13 +188,60 @@ const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       invalidFields[0].input.focus();
       return;
     }
-
-    successModal.classList.remove("hidden");
-    document.body.classList.add("overflow-hidden");
-    closeModalBtn.focus();
-    form.reset();
-    resetValidationState();
+    void sendFeedback();
   });
+
+  async function sendFeedback() {
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Відправка...";
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          access_key: "cec9e0d6-dbc9-4483-b6dd-2e4b5b7c98a2",
+          from_name: "Смажена кава",
+          subject: "Нове звернення з сайту — Смажена кава",
+          "Ім'я": username.value.trim(),
+          "Email": email.value.trim(),
+          "Телефон": phone.value.trim(),
+          "Тема_звернення": subject.options[subject.selectedIndex].text,
+          "Повідомлення": message.value.trim()
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error(`Web3Forms submission failed: ${result.message || response.status}`);
+      }
+
+      const title = document.getElementById("successModalTitle");
+      const modalMessage = successModal.querySelector("p");
+      if (title) title.textContent = "Дякуємо! Ваше повідомлення успішно надіслано.";
+      if (modalMessage) modalMessage.textContent = "Ми отримали ваше звернення і зв'яжемося з вами найближчим часом.";
+      successModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      closeModalBtn.focus();
+      form.reset();
+      resetValidationState();
+    } catch (submitError) {
+      console.error("Unable to submit the feedback.", submitError);
+      const title = document.getElementById("successModalTitle");
+      const modalMessage = successModal.querySelector("p");
+      if (title) title.textContent = "Не вдалося відправити звернення";
+      if (modalMessage) modalMessage.textContent = "Перевірте з'єднання з інтернетом і спробуйте ще раз.";
+      successModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      closeModalBtn.focus();
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  }
 
   closeModalBtn.addEventListener("click", closeModal);
   successModal.addEventListener("click", (event) => {

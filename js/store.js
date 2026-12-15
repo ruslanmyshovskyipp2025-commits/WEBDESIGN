@@ -27,6 +27,25 @@
     }, 3200);
   };
 
+  const submitToEmail = async (payload) => {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        access_key: "cec9e0d6-dbc9-4483-b6dd-2e4b5b7c98a2",
+        from_name: "Смажена кава",
+        ...payload
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || result.success !== true) {
+      throw new Error(`Web3Forms submission failed: ${result.message || response.status}`);
+    }
+  };
+
   const readCart = () => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -428,7 +447,7 @@
     });
     const checkoutForm = document.getElementById("checkout-form");
     if (checkoutForm) {
-      checkoutForm.addEventListener("submit", (event) => {
+      checkoutForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const cart = readCart();
         if (!cart.length) {
@@ -439,6 +458,77 @@
           }
           return;
         }
+
+        const submitButton = checkoutForm.querySelector('button[type="submit"]');
+        const originalText = submitButton?.textContent || "Підтвердити замовлення";
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Відправка...";
+        }
+
+        const name = checkoutForm.querySelector("#customer-name")?.value.trim() || "";
+        const phone = checkoutForm.querySelector("#customer-phone")?.value.trim() || "";
+        const email = checkoutForm.querySelector("#customer-email")?.value.trim() || "";
+        const deliveryInput = checkoutForm.querySelector('input[name="delivery"]:checked');
+        const deliveryNames = { "nova-poshta": "Нова пошта", courier: "Кур'єр", pickup: "Самовивіз" };
+        let delivery = deliveryNames[deliveryInput?.value] || deliveryInput?.value || "";
+        const deliveryDetails = [];
+        checkoutForm.querySelectorAll("input, textarea, select").forEach((field) => {
+          if (!field.name || field.type === "radio" || field.type === "checkbox") return;
+          if (["name", "phone", "email", "delivery", "payment"].includes(field.name)) return;
+          const value = typeof field.value === "string" ? field.value.trim() : "";
+          if (value) {
+            const label = checkoutForm.querySelector(`label[for="${field.id}"]`);
+            const labelText = label?.textContent.trim().replace(/\*$/, "").trim();
+            deliveryDetails.push(`${labelText || field.name}: ${value}`);
+          }
+        });
+        if (deliveryDetails.length) delivery += ` (${deliveryDetails.join("; ")})`;
+
+        const paymentInput = checkoutForm.querySelector('input[name="payment"]:checked');
+        const paymentNames = { card: "Онлайн-оплата карткою", "upon-receipt": "Оплата при отриманні" };
+        const payment = paymentNames[paymentInput?.value] || paymentInput?.value || "";
+        const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+        const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const itemLines = cart.map((item) =>
+          `${item.name}${item.description ? ` — ${item.description}` : ""}; кількість: ${item.quantity}; ціна за позицію: ${money(item.price)}; сума: ${money(item.price * item.quantity)}`
+        ).join("\n");
+
+        const error = document.getElementById("checkout-error");
+        try {
+          await submitToEmail({
+            subject: "Нове замовлення кави — Смажена кава",
+            "Ім'я_та_прізвище": name,
+            "Телефон": phone,
+            "Email_клієнта": email,
+            "Спосіб_доставки": delivery,
+            "Спосіб_оплати": payment,
+            "Склад_замовлення": itemLines,
+            "Кількість_товарів": String(itemCount),
+            "Сума_до_сплати": `${currency.format(total)} грн`
+          });
+          if (error) {
+            error.textContent = "";
+            error.hidden = true;
+          }
+        } catch (submitError) {
+          console.error("Unable to submit the order.", submitError);
+          if (error) {
+            error.textContent = "Не вдалося відправити замовлення. Перевірте з'єднання з інтернетом і спробуйте ще раз.";
+            error.hidden = false;
+          }
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+          }
+          return;
+        }
+
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }
+
         const summary = cart.map((item) => `${item.name} × ${item.quantity}`);
         const confirmationItems = document.getElementById("confirmation-items");
         if (confirmationItems) confirmationItems.textContent = summary.join(" • ");
@@ -508,10 +598,34 @@
       }
     });
     document.querySelectorAll(".subscription-form").forEach((form) => {
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        showToast("Дякуємо за підписку!");
-        form.reset();
+        const emailInput = form.querySelector('input[type="email"]');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton?.textContent || "Підписатися";
+        const email = emailInput?.value.trim() || "";
+        if (!email) return;
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Відправка...";
+        }
+        try {
+          await submitToEmail({
+            subject: "Нова підписка на новини — Смажена кава",
+            "Тип_заявки": "Підписка на розсилку",
+            "Email_підписника": email
+          });
+          showToast("Дякуємо! Ви успішно підписалися на новини.");
+          form.reset();
+        } catch (submitError) {
+          console.error("Unable to submit the subscription.", submitError);
+          showToast("Не вдалося відправити підписку. Перевірте з'єднання та спробуйте ще раз.");
+        } finally {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+          }
+        }
       });
     });
   };

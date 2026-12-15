@@ -69,6 +69,23 @@ html.dark .site-toast {
   background-color: #2b221d;
 }
 
+html.dark #scroll-to-top {
+  border-color: #4a3c34;
+  color: #f5efe6;
+  background-color: #221b17;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+html.dark #scroll-to-top:hover {
+  border-color: #c86445;
+  color: #ffffff;
+  background-color: #c86445;
+}
+
+html.dark #scroll-to-top:focus-visible {
+  box-shadow: 0 0 0 2px #e07a5b, 0 0 0 4px #17120f;
+}
+
 html.dark .header-navigation.is-open {
   border-color: #3a2f29;
   background-color: #221b17;
